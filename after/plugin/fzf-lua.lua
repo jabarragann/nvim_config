@@ -16,5 +16,7 @@ vim.keymap.set("n", "<C-p>", project_files, { desc = "Find project files" })
 -- check if the there is a git project and if there is use git_files instead of files for <C-P>.
 -- vim.keymap.set('n', '<C-p>', builtin.files, { desc = "Fzf Files" }) 
 
-vim.keymap.set('n', '<leader>g', builtin.git_files, { desc = "FZF git Files" }) 
+-- Freed <leader>g for the <leader>g* Neogit/Diffview maps (after/plugin/git_tools.lua).
+-- <C-p> already opens git files inside a repo.
+-- vim.keymap.set('n', '<leader>g', builtin.git_files, { desc = "FZF git Files" }) 
 vim.keymap.set('n', '<leader>b', builtin.buffers, { desc = "FZF buffer Files" }) 
