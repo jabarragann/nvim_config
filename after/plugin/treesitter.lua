@@ -1,27 +1,44 @@
-require'nvim-treesitter.configs'.setup({
-  -- A list of parser names, or "all" (the listed parsers MUST always be installed)
-  ensure_installed = { "lua", "vim", "vimdoc", "query", "c", 
-                       "markdown", "markdown_inline", "bash",
-                       "cpp", "python"},
+-- nvim-treesitter `main` branch setup (Neovim 0.12+).
+-- The old `require('nvim-treesitter.configs').setup{}` API no longer exists:
+-- parsers are installed explicitly and highlighting/indent are enabled per
+-- buffer with a FileType autocmd.
+local ts = require("nvim-treesitter")
 
+-- Parsers that must always be installed (no-op if already installed, async)
+ts.install({ "lua", "vim", "vimdoc", "query", "c",
+             "markdown", "markdown_inline", "bash",
+             "cpp", "python" })
 
-  -- Install parsers synchronously (only applied to `ensure_installed`)
-  sync_install = false,
+local available = {}
+for _, lang in ipairs(ts.get_available()) do
+  available[lang] = true
+end
 
-  -- Automatically install missing parsers when entering buffer
-  -- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-  auto_install = true,
+vim.api.nvim_create_autocmd("FileType", {
+  callback = function(args)
+    local lang = vim.treesitter.language.get_lang(args.match)
+    if not lang or not available[lang] then
+      return
+    end
 
+    local function enable()
+      -- Highlighting
+      if not pcall(vim.treesitter.start, args.buf, lang) then
+        return
+      end
+      -- Indentation  (old note: RUINS PYTHON INDENTATION)
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
 
-  -- https://www.reddit.com/r/neovim/comments/105cva2/turning_off_treesitter_indent_doesnt_seem_to_work/
-  indent = {enable = true}, --RUINS PYTHON INDENTATION
-  highlight = {
-    enable = true,          --RUINS PYTHON INDENTATION
-
-    -- Setting this to true will run `:h syntax` and tree-sitter at the same time.
-    -- Set this to `true` if you depend on 'syntax' being enabled (like for indentation).
-    -- Using this option may slow down your editor, and you may see some duplicate highlights.
-    -- Instead of true it can also be a list of languages
-    additional_vim_regex_highlighting = false,
-  },
+    -- Equivalent of the old `auto_install = true`
+    if vim.list_contains(ts.get_installed("parsers"), lang) then
+      enable()
+    else
+      ts.install({ lang }):await(function()
+        if vim.api.nvim_buf_is_valid(args.buf) then
+          enable()
+        end
+      end)
+    end
+  end,
 })

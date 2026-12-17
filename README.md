@@ -2,10 +2,14 @@
 
 ## Latest setup
 
+* tree-sitter-cli: 0.27.3
 * Kitty version:
-* NVIM version:
+* NVIM version: 0.12.7
 * Operating systems:
     * Ubuntu 24.04
+    * Mac M5
+
+Current setup requires 0.12.x. 
 
 ## Plugin notes:
 
