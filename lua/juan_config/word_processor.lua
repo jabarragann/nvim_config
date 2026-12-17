@@ -53,12 +53,26 @@ function M.setup_word_processor()
     opt.relativenumber = false
 end
 
+function M.disable_word_processor()
+    -- Reset local option values to their global values
+    vim.cmd("setlocal wrap< linebreak< breakindent< colorcolumn< spell< spelllang< relativenumber<")
+
+    -- Remove buffer-local keymaps (pcall in case they were never set)
+    for _, key in ipairs({ "<Down>", "<Up>", "j", "k" }) do
+        pcall(vim.keymap.del, "n", key, { buffer = 0 })
+    end
+
+    -- Re-enable Copilot for this buffer
+    vim.b.copilot_enabled = nil
+end
+
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "markdown", "text" },
     callback = M.setup_word_processor,
 })
 
 vim.api.nvim_create_user_command("WordProcessor", M.setup_word_processor, {})
+vim.api.nvim_create_user_command("DisableWordProcessor", M.disable_word_processor, {})
 
 
 return M
