@@ -1,5 +1,14 @@
 return {
-    { "tpope/vim-fugitive"},
+    {
+        "tpope/vim-fugitive",
+        init = function()
+            -- Bypass fugitive's broken netrw#BrowseX fallback (E118), see
+            -- https://github.com/tpope/vim-fugitive/issues/2441
+            vim.api.nvim_create_user_command("Browse", function(o)
+                vim.ui.open(o.args)
+            end, { nargs = 1, desc = "Open URL in browser" })
+        end,
+    },
     -- Enables :GBrowse -- See: https://github.com/tpope/vim-fugitive/issues/2309
     {"tpope/vim-rhubarb"},
     -- Nav shortcuts --
