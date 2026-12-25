@@ -28,6 +28,10 @@ vim.api.nvim_create_autocmd("FileType", {
       end
       -- Indentation  (old note: RUINS PYTHON INDENTATION)
       vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+      -- Folding (uses the folds.scm queries shipped by nvim-treesitter)
+      vim.wo[0][0].foldmethod = "expr"
+      vim.wo[0][0].foldexpr = "v:lua.vim.treesitter.foldexpr()"
+      vim.wo[0][0].foldlevel = 99 -- start with all folds open
     end
 
     -- Equivalent of the old `auto_install = true`

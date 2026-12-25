@@ -21,6 +21,19 @@ Current setup requires 0.12.x.
 * Tested with NVIM 0.11.5 in Ubuntu 24.04
 * Tested with NVIM 0.11.5 in Ubuntu 22.04
 
+## nvim native commands
+
+### Folds
+
+Fold logic are powered by nvim-treesitter queries
+| Key         | Action                           |
+|-------------|----------------------------------|
+| `za`        | toggle the fold under the cursor |
+| `zc` / `zo` | close / open the fold            |
+| `zM` / `zR` | close / open all folds           |
+| `zj` / `zk` | move to the next / previous fold |
+
+
 ## TODO:
 * Test Neovim buildin package manager.
 
