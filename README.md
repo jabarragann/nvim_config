@@ -23,3 +23,14 @@ Current setup requires 0.12.x.
 
 ## TODO:
 * Test Neovim buildin package manager.
+
+### Treesitter functionalities
+
+1. Learn about treesitter-textobjects - https://github.com/nvim-treesitter/nvim-treesitter-textobjects
+2. Learn about treesitter-configuration
+3. Learn about treesitter-folds
+
+### Breadcrumb nav
+
+1. Learn about navbuddy - LSP based breadcrumb
+
