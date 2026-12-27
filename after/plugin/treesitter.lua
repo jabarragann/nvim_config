@@ -34,7 +34,6 @@ vim.api.nvim_create_autocmd("FileType", {
       vim.wo[0][0].foldlevel = 99 -- start with all folds open
     end
 
-    -- Equivalent of the old `auto_install = true`
     if vim.list_contains(ts.get_installed("parsers"), lang) then
       enable()
     else
