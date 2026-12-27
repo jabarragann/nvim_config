@@ -6,8 +6,8 @@ local ts = require("nvim-treesitter")
 
 -- Parsers that must always be installed (no-op if already installed, async)
 ts.install({ "lua", "vim", "vimdoc", "query", "c",
-             "markdown", "markdown_inline", "bash",
-             "cpp", "python" })
+             "markdown", "markdown_inline", "html",
+             "bash", "cpp", "python", "json"})
 
 local available = {}
 for _, lang in ipairs(ts.get_available()) do
