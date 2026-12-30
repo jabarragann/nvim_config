@@ -1,5 +1,19 @@
 # Juan NVIM config
 
+<!--toc:start-->
+- [Juan NVIM config](#juan-nvim-config)
+  - [Latest setup](#latest-setup)
+  - [Plugin notes:](#plugin-notes)
+  - [Additional tests](#additional-tests)
+  - [nvim native commands](#nvim-native-commands)
+    - [Folds](#folds)
+  - [TODO:](#todo)
+    - [Enhance surrounds-management:](#enhance-surrounds-management)
+    - [Treesitter functionalities](#treesitter-functionalities)
+    - [Breadcrumb nav](#breadcrumb-nav)
+<!--toc:end-->
+
+
 ## Latest setup
 
 * tree-sitter-cli: 0.27.3
@@ -36,6 +50,10 @@ Fold logic are powered by nvim-treesitter queries
 
 ## TODO:
 * Test Neovim buildin package manager.
+
+### Enhance surrounds-management:
+* Better support markdown bold **Hello** 
+* Better support for latex surroundings.  \change{\textbf{Temporal head:}}
 
 ### Treesitter functionalities
 
