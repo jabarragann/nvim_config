@@ -20,3 +20,8 @@ vim.keymap.set("n", "<C-p>", project_files, { desc = "Find project files" })
 -- <C-p> already opens git files inside a repo.
 -- vim.keymap.set('n', '<leader>g', builtin.git_files, { desc = "FZF git Files" }) 
 vim.keymap.set('n', '<leader>b', builtin.buffers, { desc = "FZF buffer Files" }) 
+
+-- Grep across the project
+vim.keymap.set("n", "<leader>/", builtin.live_grep, { desc = "FZF live grep" })
+vim.keymap.set("n", "<leader>*", builtin.grep_cword, { desc = "FZF grep word under cursor" })
+vim.keymap.set("x", "<leader>/", builtin.grep_visual, { desc = "FZF grep selection" })
