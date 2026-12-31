@@ -20,6 +20,10 @@ vim.api.nvim_create_autocmd("FileType", {
     if not lang or not available[lang] then
       return
     end
+    -- VimTeX does the highlighting: its math text objects need its own syntax
+    if lang == "latex" then
+      return
+    end
 
     local function enable()
       -- Highlighting
